@@ -8,8 +8,8 @@ services:
     volumes:
       - postiz-config:/config/
       - postiz-uploads:/uploads/
-    expose:
-      - "5000"
+    ports:
+      - "4007:5000"
     networks:
       - postiz-network
       - temporal-network

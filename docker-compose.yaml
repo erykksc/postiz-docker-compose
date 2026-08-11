@@ -39,7 +39,7 @@ services:
     restart: always
     environment:
       POSTGRES_PASSWORD: ${POSTIZ_DB_PASSWORD:?POSTIZ_DB_PASSWORD is required}
-      POSTGRES_USER: ${POSTIZ_DB_USER:-postiz-user}
+      POSTGRES_USER: postiz-user
       POSTGRES_DB: postiz-db-local
     volumes:
       - postgres-volume:/var/lib/postgresql/data
@@ -116,7 +116,7 @@ services:
     restart: always
     environment:
       POSTGRES_PASSWORD: ${TEMPORAL_DB_PASSWORD:?TEMPORAL_DB_PASSWORD is required}
-      POSTGRES_USER: ${TEMPORAL_DB_USER:-temporal}
+      POSTGRES_USER: temporal
     networks:
       - temporal-network
     expose:
@@ -144,7 +144,7 @@ services:
     environment:
       - DB=postgres12
       - DB_PORT=5432
-      - POSTGRES_USER=${TEMPORAL_DB_USER:-temporal}
+      - POSTGRES_USER=temporal
       - POSTGRES_PWD=${TEMPORAL_DB_PASSWORD:?TEMPORAL_DB_PASSWORD is required}
       - POSTGRES_SEEDS=temporal-postgresql
       - DYNAMIC_CONFIG_FILE_PATH=config/dynamicconfig/development-sql.yaml
